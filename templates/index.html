@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction Panel | Salma Cloud Engine</title>
+    <style>
+        :root {
+            --primary-pink: #ff007f;
+            --neon-glow: #ff66b2;
+            --dark-bg: #0d0b14;
+            --card-bg: #1a1625;
+            --text-main: #ffffff;
+            --text-muted: #a49fc6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: radial-gradient(circle at top right, #2d122d, var(--dark-bg) 70%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0px 10px 30px rgba(255, 0, 127, 0.15), 0px 0px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), #ff66cc, var(--primary-pink));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #ff007f, #ff99cc);
+            -webkit-background-clip: text;
+            background-clip: text; /* Perbaikan agar tab Problems bersih dari warning kuning */
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+        }
+
+        .meta-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .developer-badge {
+            display: inline-block;
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px solid var(--primary-pink);
+            color: #ff66b2;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #d1cde8;
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(164, 159, 198, 0.2);
+            padding: 12px;
+            color: var(--text-main);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            background: #1a1625;
+            color: #ffffff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            background: rgba(255, 0, 127, 0.05);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+
+        input::placeholder {
+            color: #555175;
+        }
+
+        .btn-submit {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--primary-pink), #cc0066);
+            color: white;
+            padding: 14px;
+            border: none;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 480px) {
+            .btn-submit {
+                grid-column: span 1;
+            }
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #ff3399, var(--primary-pink));
+            box-shadow: 0 0 20px var(--neon-glow);
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .positive {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+        }
+
+        .negative {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="developer-badge">Cloud Engineer: Salma</div>
+            <h2>DIABETES ANALYTICS SYSTEM</h2>
+            <div class="meta-info">Server IP: 10.10.92.56</div>
+        </div>
+
+        <form action="/predict" method="POST" class="form-grid">
+            <div class="input-group">
+                <label>Pregnancies</label>
+                <input type="number" name="Pregnancies" step="any" required placeholder="e.g. 2">
+            </div>
+            <div class="input-group">
+                <label>Glucose</label>
+                <input type="number" name="Glucose" step="any" required placeholder="e.g. 120">
+            </div>
+            <div class="input-group">
+                <label>Blood Pressure</label>
+                <input type="number" name="BloodPressure" step="any" required placeholder="e.g. 70">
+            </div>
+            <div class="input-group">
+                <label>Skin Thickness</label>
+                <input type="number" name="SkinThickness" step="any" required placeholder="e.g. 20">
+            </div>
+            <div class="input-group">
+                <label>Insulin</label>
+                <input type="number" name="Insulin" step="any" required placeholder="e.g. 80">
+            </div>
+            <div class="input-group">
+                <label>BMI</label>
+                <input type="number" name="BMI" step="any" required placeholder="e.g. 24.5">
+            </div>
+            <div class="input-group">
+                <label>Diabetes Pedigree</label>
+                <input type="number" name="DiabetesPedigreeFunction" step="any" required placeholder="e.g. 0.52">
+            </div>
+            <div class="input-group">
+                <label>Age</label>
+                <input type="number" name="Age" step="any" required placeholder="e.g. 30">
+            </div>
+            
+            <div class="input-group full-width">
+                <label for="model">Select Machine Learning Model</label>
+                <select id="model" name="model" required>
+                    {% for m in model_names %}
+                        <option value="{{ m }}">{{ m }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-submit">ANALYZE DATA</button>
+        </form>
+
+        {% if prediction_text %}
+            {% if "Terindikasi" in prediction_text %}
+                <div class="result positive">⚠️ {{ prediction_text }}</div>
+            {% else %}
+                <div class="result negative">✨ {{ prediction_text }}</div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
