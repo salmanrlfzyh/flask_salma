@@ -30,7 +30,7 @@ flask_salma/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/salmanrlfzyh24-tech/flask_salma.git
+   git clone https://github.com/salmanrlfzyh/flask_salma.git
    cd flask_salma
    ```
 2. Install dependencies:
